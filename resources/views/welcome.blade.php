@@ -117,4 +117,25 @@
         @endforeach
     </div>
 </section>
+<section id="partners" class="max-w-7xl mx-auto px-6 py-20 border-t border-slate-100">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-black text-slate-900">Didukung Oleh Mitra Kami</h2>
+            <p class="text-slate-500 font-medium mt-2">Platform ini didukung oleh partner terbaik untuk pengalaman event yang maksimal.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 items-center justify-center">
+            @forelse($partners as $partner)
+            <div class="group bg-white flex flex-col items-center justify-center p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl hover:border-indigo-100 transition-all duration-300">
+                <img src="{{ asset('storage/' . $partner->logo_url) }}" 
+                     alt="{{ $partner->name }}" 
+                     class="h-16 w-full object-contain mb-4 grayscale group-hover:grayscale-0 transition-all duration-300">
+                <span class="text-sm font-bold text-slate-700 text-center">{{ $partner->name }}</span>
+            </div>
+            @empty
+            <div class="col-span-full text-center text-slate-500 bg-slate-50 py-8 rounded-2xl border border-dashed border-slate-200">
+                Belum ada data partner yang ditambahkan.
+            </div>
+            @endforelse
+        </div>
+    </section>
     @endsection
