@@ -142,5 +142,9 @@ class DatabaseSeeder extends Seeder
             'stock' => 150,
             'poster_path' => 'event-3.png',
         ]);
+
+        $this->call([
+            PartnerSeeder::class,
+        ]);
     }
 }
