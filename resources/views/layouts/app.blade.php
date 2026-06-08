@@ -41,6 +41,35 @@
             <button
                 class="px-5 py-2.5 bg-indigo-600 text-white rounded-xl font-semibold shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition">Daftar</button>
         </div> -->
+        <div class="flex items-center gap-4">
+            @auth
+                @if(Auth::user()->role === 'admin')
+                    <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition-all shadow-md shadow-indigo-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                        </svg>
+                        Menu Admin
+                    </a>
+                @endif
+
+                <span class="font-bold text-slate-700 hidden md:block">Halo, {{ Auth::user()->name }}</span>
+                
+                <form action="{{ route('admin.logout') }}" method="POST" class="inline-block m-0">
+                    @csrf
+                    <button type="submit" class="px-5 py-2.5 bg-rose-50 text-rose-600 rounded-xl font-bold hover:bg-rose-100 transition-colors">
+                        Keluar
+                    </button>
+                </form>
+                
+            @else
+                <a href="{{ route('admin.login') }}" class="px-5 py-2.5 bg-white text-indigo-600 rounded-xl font-bold hover:bg-slate-50 transition-colors border-2 border-indigo-100">
+                    Masuk
+                </a>
+                <a href="{{ route('register') }}" class="px-5 py-2.5 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition-colors shadow-md shadow-indigo-200">
+                    Daftar Akun
+                </a>
+            @endauth
+        </div>
     </nav>
     
 @yield('content')
